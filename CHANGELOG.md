@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Write RDP settings as UTF-8 without BOM so FreeRDP 3.33.1 recognizes the first RemoteApp-mode key instead of opening a full Windows desktop. Document encoding is unchanged.
+
 ### Added
 
 - User-local ARCMOffice integration for an existing Docker-backed WinBoat VM.

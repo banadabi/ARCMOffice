@@ -224,7 +224,9 @@ def write_rdp(path, application, executable, files):
         'remoteapplicationname:s:' + label,
         'remoteapplicationcmdline:s:' + command,
     ]
-    private_write(path, '\ufeff' + '\n'.join(lines) + '\n')
+    # FreeRDP 3.33.1 treats a UTF-8 BOM as part of the first key, silently
+    # dropping remoteapplicationmode and opening a full desktop instead.
+    private_write(path, '\n'.join(lines) + '\n')
 
 
 @dataclass(frozen=True, repr=False)

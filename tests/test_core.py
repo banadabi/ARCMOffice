@@ -98,6 +98,12 @@ class CoreRequirements(unittest.TestCase):
         self.assertIn('remoteapplicationprogram:s:C:\\Office\\EXCEL.EXE\n', content)
         self.assertEqual(target.stat().st_mode & 0o777, 0o600)
 
+    def test_remoteapp_mode_is_the_first_raw_key_without_an_utf8_bom(self):
+        target = self.home / 'session.rdp'
+        core.write_rdp(target, 'excel', 'C:\\Office\\EXCEL.EXE', [])
+        self.assertTrue(target.read_bytes().startswith(b'remoteapplicationmode:i:1\n'),
+                        'FreeRDP 3.33.1 ignores the first setting when UTF-8 BOM precedes it')
+
     def test_password_is_stdin_only_and_native_wayland_is_selected(self):
         request = core.invocation(self.home / 'session.rdp', 'user', 'not-a-real-password',
                                   47300, 'a' * 64, self.home)
